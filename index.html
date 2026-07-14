@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宜蘭縣黎明國民小學 114學年度第1學期課表查詢系統</title>
+    <script src="https://cdn.tailwindcss.com"><\/script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+        body { font-family: 'Inter', 'Noto Sans TC', sans-serif; }
+        @media print {
+            .no-print { display: none !important; }
+            .print-card { border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 py-6">
+        <!-- 頂部列 -->
+        <header class="flex flex-col md:flex-row items-center justify-between border-b border-slate-200 pb-5 mb-6 gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-emerald-600 text-white p-2.5 rounded-xl shadow-md">
+                    <i class="fa-solid fa-graduation-cap text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold text-slate-800">宜蘭縣黎明國民小學</h1>
+                    <p class="text-sm text-slate-500">114學年度第1學期 課表查詢系統</p>
+                </div>
+            </div>
+            <button onclick="window.print()" class="no-print bg-slate-800 hover:bg-slate-900 text-white font-medium py-2 px-4 rounded-xl text-sm flex items-center gap-2 shadow transition-all">
+                <i class="fa-solid fa-print"></i> 列印課表
+            </button>
+        </header>
+
+        <!-- 搜尋列與篩選器 -->
+        <div class="no-print grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+            <div class="relative">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </span>
+                <input id="searchInput" type="text" placeholder="搜尋班級、導師或科目..." class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 shadow-sm transition-all text-sm text-slate-700">
+            </div>
+            <div class="flex gap-2">
+                <select id="gradeFilter" class="w-full px-3 py-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 shadow-sm text-sm text-slate-700">
+                    <option value="">全部年級</option>
+                    <option value="1">一年級</option>
+                    <option value="2">二年級</option>
+                    <option value="3">三年級</option>
+                    <option value="4">四年級</option>
+                    <option value="5">五年級</option>
+                    <option value="6">六年級</option>
+                </select>
+            </div>
+            <div class="flex items-center text-xs text-slate-400 justify-end bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
+                <i class="fa-solid fa-circle-info mr-1.5 text-emerald-500"></i> 本系統內建離線備用機制，免連線可直接運作！
+            </div>
+        </div>
+
+        <!-- 班級列表與課表主區塊 -->
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+            <!-- 班級清單 (左) -->
+            <div class="no-print lg:col-span-1 bg-white rounded-2xl border border-slate-200 p-4 h-[calc(100vh-220px)] overflow-y-auto shadow-sm">
+                <h3 class="font-bold text-slate-900 mb-3 text-sm tracking-wider uppercase text-slate-400">學校班級清單</h3>
+                <div id="classContainer" class="space-y-1.5">
+                    <!-- 班級按鈕將透過 JS 生成 -->
+                </div>
+            </div>
+
+            <!-- 課表展示 (右) -->
+            <div class="lg:col-span-3 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm print-card">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+                    <div>
+                        <h2 id="currentClassName" class="text-xl font-bold text-slate-900">一年一班</h2>
+                        <p id="currentTeacherName" class="text-sm text-slate-500 mt-1">導師：蕭雅菁</p>
+                    </div>
+                </div>
+
+                <!-- 課表表格 -->
+                <div class="overflow-x-auto">
+                    <table class="w-full border-collapse text-left text-sm text-slate-600">
+                        <thead>
+                            <tr class="border-b border-slate-200 bg-slate-50/70">
+                                <th class="py-3 px-4 font-bold text-slate-700 text-center w-24">節次</th>
+                                <th class="py-3 px-4 font-bold text-slate-700 text-center">星期一</th>
+                                <th class="py-3 px-4 font-bold text-slate-700 text-center">星期二</th>
+                                <th class="py-3 px-4 font-bold text-slate-700 text-center">星期三</th>
+                                <th class="py-3 px-4 font-bold text-slate-700 text-center">星期四</th>
+                                <th class="py-3 px-4 font-bold text-slate-700 text-center">星期五</th>
+                            </tr>
+                        </thead>
+                        <tbody id="timetableBody" class="divide-y divide-slate-100">
+                            <!-- 課表內容將透過 JS 動態填入 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 離線保底班級 JSON 資料
+        const fallbackClasses = [{"id":"101","grade":1,"class":1,"name":"一年一班","teacher":"蕭雅菁"},{"id":"102","grade":1,"class":2,"name":"一年二班","teacher":"廖安貞"},{"id":"103","grade":1,"class":3,"name":"一年三班","teacher":"鐘晴如"},{"id":"104","grade":1,"class":4,"name":"一年四班","teacher":"張蔚瑩"},{"id":"105","grade":1,"class":5,"name":"一年五班","teacher":"游惠君"},{"id":"106","grade":1,"class":6,"name":"一年六班","teacher":"游雯秀"},{"id":"107","grade":1,"class":7,"name":"一年七班","teacher":"羅心屏"},{"id":"108","grade":1,"class":8,"name":"一年八班","teacher":"林靜宜"},{"id":"201","grade":2,"class":1,"name":"二年一班","teacher":"范曉嵐"},{"id":"202","grade":2,"class":2,"name":"二年二班","teacher":"林佩芬"},{"id":"203","grade":2,"class":3,"name":"二年三班","teacher":"唐愷翎"},{"id":"204","grade":2,"class":4,"name":"二年四班","teacher":"陳冠穎"},{"id":"205","grade":2,"class":5,"name":"二年五班","teacher":"余芝蘋"},{"id":"206","grade":2,"class":6,"name":"二年六班","teacher":"柯婷娉"},{"id":"207","grade":2,"class":7,"name":"二年七班","teacher":"孫芝儀"},{"id":"208","grade":2,"class":8,"name":"二年八班","teacher":"鄭嘉芸"},{"id":"301","grade":3,"class":1,"name":"三年一班","teacher":"游光立"},{"id":"302","grade":3,"class":2,"name":"三年二班","teacher":"林俊銘"},{"id":"303","grade":3,"class":3,"name":"三年三班","teacher":"徐錦清"},{"id":"304","grade":3,"class":4,"name":"三年四班","teacher":"許淑玲"},{"id":"305","grade":3,"class":5,"name":"三年五班","teacher":"莊紘珍"},{"id":"306","grade":3,"class":6,"name":"三年六班","teacher":"李瑞鏵"},{"id":"307","grade":3,"class":7,"name":"三年七班","teacher":"邱雅芬"},{"id":"308","grade":3,"class":8,"name":"三年八班","teacher":"林怡汝"},{"id":"309","grade":3,"class":9,"name":"三年九班","teacher":"戴軒和"},{"id":"401","grade":4,"class":1,"name":"四年一班","teacher":"王淑璟"},{"id":"402","grade":4,"class":2,"name":"四年二班","teacher":"林亨瑮"},{"id":"403","grade":4,"class":3,"name":"四年三班","teacher":"林建興"},{"id":"404","grade":4,"class":4,"name":"四年四班","teacher":"梁志嘉"},{"id":"405","grade":4,"class":5,"name":"四年五班","teacher":"羅良芬"},{"id":"406","grade":4,"class":6,"name":"四年六班","teacher":"游雯芳"},{"id":"407","grade":4,"class":7,"name":"四年七班","teacher":"陳嘉虹"},{"id":"408","grade":4,"class":8,"name":"四年八班","teacher":"饒成俊"},{"id":"409","grade":4,"class":9,"name":"四年九班","teacher":"吳家琦"},{"id":"501","grade":5,"class":1,"name":"五年一班","teacher":"賴文達"},{"id":"502","grade":5,"class":2,"name":"五年二班","teacher":"林旭東"},{"id":"503","grade":5,"class":3,"name":"五年三班","teacher":"羅幸宜"},{"id":"504","grade":5,"class":4,"name":"五年四班","teacher":"陳玥泠"},{"id":"505","grade":5,"class":5,"name":"五年五班","teacher":"黃筱媛"},{"id":"506","grade":5,"class":6,"name":"五年六班","teacher":"唐梧耿"},{"id":"507","grade":5,"class":7,"name":"五年七班","teacher":"周毓菁"},{"id":"508","grade":5,"class":8,"name":"五年八班","teacher":"高嘉鈴"},{"id":"509","grade":5,"class":9,"name":"五年九班","teacher":"林竫庭"},{"id":"510","grade":5,"class":10,"name":"五年十班","teacher":"張智凱"},{"id":"601","grade":6,"class":1,"name":"六年一班","teacher":"藍珮瑄"},{"id":"602","grade":6,"class":2,"name":"六年二班","teacher":"李曜宇"},{"id":"603","grade":6,"class":3,"name":"六年三班","teacher":"陳忠信"},{"id":"604","grade":6,"class":4,"name":"六年四班","teacher":"孫瑋俊"},{"id":"605","grade":6,"class":5,"name":"六年五班","teacher":"蘇畇之"},{"id":"606","grade":6,"class":6,"name":"六年六班","teacher":"趙淑珍"},{"id":"607","grade":6,"class":7,"name":"六年七班","teacher":"許竣凱"},{"id":"608","grade":6,"class":8,"name":"六年八班","teacher":"葉昱緯"},{"id":"609","grade":6,"class":9,"name":"六年九班","teacher":"林仕豐"}];
+
+        // 離線保底課表 CSV 轉成資料結構
+        const fallbackTimetable = [
+            { class_id: "101", day: 1, period: 1, subject: "數學", teacher: "蕭雅菁", location: "101教室" },
+            { class_id: "101", day: 1, period: 2, subject: "國語", teacher: "蕭雅菁", location: "101教室" },
+            { class_id: "101", day: 1, period: 3, subject: "體育", teacher: "簡雯敏", location: "運動場地" },
+            { class_id: "101", day: 1, period: 4, subject: "生活", teacher: "蕭雅菁", location: "101教室" },
+            { class_id: "101", day: 2, period: 1, subject: "導師時間", teacher: "蕭雅菁", location: "101教室" },
+            { class_id: "101", day: 2, period: 2, subject: "體育", teacher: "簡雯敏", location: "運動場地" },
+            { class_id: "101", day: 2, period: 3, subject: "生活", teacher: "蕭雅菁", location: "101教室" },
+            { class_id: "101", day: 2, period: 4, subject: "生活", teacher: "蕭雅菁", location: "101教室" },
+            { class_id: "101", day: 2, period: 5, subject: "彈性-國際", teacher: "古梓妤", location: "101教室" },
+            { class_id: "101", day: 2, period: 6, subject: "生活", teacher: "蕭雅菁", location: "101教室" },
+            { class_id: "101", day: 2, period: 7, subject: "彈性-特色", teacher: "蕭雅菁", location: "101教室" },
+            { class_id: "101", day: 3, period: 1, subject: "數學", teacher: "蕭雅菁", location: "101教室" },
+            { class_id: "101", day: 3, period: 2, subject: "國語", teacher: "蕭雅菁", location: "101教室" },
+            { class_id: "101", day: 3, period: 3, subject: "國語", teacher: "蕭雅菁", location: "101教室" },
+            { class_id: "101", day: 3, period: 4, subject: "數學", teacher: "蕭雅菁", location: "101教室" },
+            { class_id: "101", day: 4, period: 1, subject: "數學", teacher: "蕭雅菁", location: "101教室" },
+            { class_id: "101", day: 4, period: 2, subject: "國語", teacher: "蕭雅菁", location: "101教室" },
+            { class_id: "101", day: 4, period: 3, subject: "彈性-國際", teacher: "古梓妤", location: "101教室" },
+            { class_id: "101", day: 4, period: 4, subject: "閩南語文", teacher: "王淑靜", location: "101教室" },
+            { class_id: "101", day: 5, period: 1, subject: "數學", teacher: "蕭雅菁", location: "101教室" },
+            { class_id: "101", day: 5, period: 2, subject: "國語", teacher: "蕭雅菁", location: "101教室" },
+            { class_id: "101", day: 5, period: 3, subject: "生活", teacher: "蕭雅菁", location: "101教室" },
+            { class_id: "101", day: 5, period: 4, subject: "生活-音樂", teacher: "朱麗娟", location: "音樂教室二" }
+        ];
+
+        let classesData = [];
+        let timetableData = [];
+        let selectedClassId = "101";
+
+        // 初始化
+        async function init() {
+            // 嘗試載入外部 JSON 與 CSV (若是在伺服器環境)
+            try {
+                const classRes = await fetch('homerooms_liming.json');
+                classesData = await classRes.json();
+                
+                const csvRes = await fetch('timetable_liming.csv');
+                const csvText = await csvRes.text();
+                parseCSV(csvText);
+            } catch (e) {
+                console.log("CORS 安全限制或本機開啟，改用系統內置備用課表資料運作。");
+                classesData = fallbackClasses;
+                timetableData = fallbackTimetable;
+            }
+
+            renderClassList();
+            showTimetable(selectedClassId);
+            setupEventListeners();
+        }
+
+        // 解析 CSV 模組
+        function parseCSV(text) {
+            const lines = text.split('\n');
+            const headers = lines[0].split(',');
+            timetableData = [];
+            for (let i = 1; i < lines.length; i++) {
+                if (!lines[i]) continue;
+                const cols = lines[i].split(',');
+                timetableData.push({
+                    class_id: cols[0],
+                    day: parseInt(cols[1]),
+                    period: parseInt(cols[2]),
+                    subject: cols[3],
+                    teacher: cols[4],
+                    location: cols[5]
+                });
+            }
+        }
+
+        // 渲染左側班級列表
+        function renderClassList(filterKeyword = "", gradeFilter = "") {
+            const container = document.getElementById('classContainer');
+            container.innerHTML = "";
+
+            const filtered = classesData.filter(c => {
+                const matchKeyword = !filterKeyword || 
+                    c.name.includes(filterKeyword) || 
+                    c.teacher.includes(filterKeyword);
+                const matchGrade = !gradeFilter || c.grade == gradeFilter;
+                return matchKeyword && matchGrade;
+            });
+
+            filtered.forEach(c => {
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left px-4 py-3 rounded-xl text-sm transition-all flex items-center justify-between ${
+                    c.id === selectedClassId 
+                    ? 'bg-emerald-50 text-emerald-700 font-bold border border-emerald-200' 
+                    : 'hover:bg-slate-50 text-slate-700 border border-transparent'
+                }`;
+                btn.onclick = () => {
+                    selectedClassId = c.id;
+                    showTimetable(c.id);
+                    renderClassList(filterKeyword, gradeFilter);
+                };
+                btn.innerHTML = `
+                    <span>${c.name}</span>
+                    <span class="text-xs text-slate-400 font-normal">${c.teacher}</span>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        // 顯示選定班級課表
+        function showTimetable(classId) {
+            const currentClass = classesData.find(c => c.id === classId);
+            if (!currentClass) return;
+
+            document.getElementById('currentClassName').innerText = currentClass.name;
+            document.getElementById('currentTeacherName').innerText = "導師：" + currentClass.teacher;
+
+            const tbody = document.getElementById('timetableBody');
+            tbody.innerHTML = "";
+
+            const periodNames = [
+                "第一節 (08:30~09:10)",
+                "第二節 (09:20~10:00)",
+                "第三節 (10:30~11:10)",
+                "第四節 (11:20~12:00)",
+                "第五節 (13:30~14:10)",
+                "第六節 (14:20~15:00)",
+                "第七節 (15:20~16:00)"
+            ];
+
+            // 跑 7 個節次
+            for (let p = 1; p <= 7; p++) {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50/50 transition-colors";
+                
+                let rowHTML = `<td class="py-4 px-3 text-center font-semibold text-slate-500 bg-slate-50/30 text-xs border-r border-slate-100">${periodNames[p-1]}</td>`;
+
+                // 跑 5 個工作天
+                for (let d = 1; d <= 5; d++) {
+                    const lesson = timetableData.find(t => t.class_id === classId && t.day === d && t.period === p);
+                    if (lesson) {
+                        rowHTML += `
+                            <td class="py-3 px-4 text-center">
+                                <div class="font-bold text-slate-900 text-sm">${lesson.subject}</div>
+                                <div class="text-xs text-slate-500 mt-1 flex items-center justify-center gap-1">
+                                    <span>${lesson.teacher}</span>
+                                    ${lesson.location ? `<span class="text-slate-300">|</span><span class="text-emerald-600">${lesson.location}</span>` : ''}
+                                </div>
+                            </td>
+                        `;
+                    } else {
+                        rowHTML += `<td class="py-3 px-4 text-center text-slate-300 text-xs">-</td>`;
+                    }
+                }
+                tr.innerHTML = rowHTML;
+                tbody.appendChild(tr);
+            }
+        }
+
+        // 監聽器設定
+        function setupEventListeners() {
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                const kw = e.target.value;
+                const grade = document.getElementById('gradeFilter').value;
+                renderClassList(kw, grade);
+            });
+
+            document.getElementById('gradeFilter').addEventListener('change', (e) => {
+                const grade = e.target.value;
+                const kw = document.getElementById('searchInput').value;
+                renderClassList(kw, grade);
+            });
+        }
+
+        window.onload = init;
+    <\/script>
+</body>
+</html>

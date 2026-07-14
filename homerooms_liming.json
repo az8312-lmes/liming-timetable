@@ -1,0 +1,373 @@
+[
+    {
+        "id": "101",
+        "grade": 1,
+        "class": 1,
+        "name": "一年一班",
+        "teacher": "蕭雅菁"
+    },
+    {
+        "id": "102",
+        "grade": 1,
+        "class": 2,
+        "name": "一年二班",
+        "teacher": "廖安貞"
+    },
+    {
+        "id": "103",
+        "grade": 1,
+        "class": 3,
+        "name": "一年三班",
+        "teacher": "鐘晴如"
+    },
+    {
+        "id": "104",
+        "grade": 1,
+        "class": 4,
+        "name": "一年四班",
+        "teacher": "張蔚瑩"
+    },
+    {
+        "id": "105",
+        "grade": 1,
+        "class": 5,
+        "name": "一年五班",
+        "teacher": "游惠君"
+    },
+    {
+        "id": "106",
+        "grade": 1,
+        "class": 6,
+        "name": "一年六班",
+        "teacher": "游雯秀"
+    },
+    {
+        "id": "107",
+        "grade": 1,
+        "class": 7,
+        "name": "一年七班",
+        "teacher": "羅心屏"
+    },
+    {
+        "id": "108",
+        "grade": 1,
+        "class": 8,
+        "name": "一年八班",
+        "teacher": "林靜宜"
+    },
+    {
+        "id": "201",
+        "grade": 2,
+        "class": 1,
+        "name": "二年一班",
+        "teacher": "范曉嵐"
+    },
+    {
+        "id": "202",
+        "grade": 2,
+        "class": 2,
+        "name": "二年二班",
+        "teacher": "林佩芬"
+    },
+    {
+        "id": "203",
+        "grade": 2,
+        "class": 3,
+        "name": "二年三班",
+        "teacher": "唐愷翎"
+    },
+    {
+        "id": "204",
+        "grade": 2,
+        "class": 4,
+        "name": "二年四班",
+        "teacher": "陳冠穎"
+    },
+    {
+        "id": "205",
+        "grade": 2,
+        "class": 5,
+        "name": "二年五班",
+        "teacher": "余芝蘋"
+    },
+    {
+        "id": "206",
+        "grade": 2,
+        "class": 6,
+        "name": "二年六班",
+        "teacher": "柯婷娉"
+    },
+    {
+        "id": "207",
+        "grade": 2,
+        "class": 7,
+        "name": "二年七班",
+        "teacher": "孫芝儀"
+    },
+    {
+        "id": "208",
+        "grade": 2,
+        "class": 8,
+        "name": "二年八班",
+        "teacher": "鄭嘉芸"
+    },
+    {
+        "id": "301",
+        "grade": 3,
+        "class": 1,
+        "name": "三年一班",
+        "teacher": "游光立"
+    },
+    {
+        "id": "302",
+        "grade": 3,
+        "class": 2,
+        "name": "三年二班",
+        "teacher": "林俊銘"
+    },
+    {
+        "id": "303",
+        "grade": 3,
+        "class": 3,
+        "name": "三年三班",
+        "teacher": "徐錦清"
+    },
+    {
+        "id": "304",
+        "grade": 3,
+        "class": 4,
+        "name": "三年四班",
+        "teacher": "許淑玲"
+    },
+    {
+        "id": "305",
+        "grade": 3,
+        "class": 5,
+        "name": "三年五班",
+        "teacher": "莊紘珍"
+    },
+    {
+        "id": "306",
+        "grade": 3,
+        "class": 6,
+        "name": "三年六班",
+        "teacher": "李瑞鏵"
+    },
+    {
+        "id": "307",
+        "grade": 3,
+        "class": 7,
+        "name": "三年七班",
+        "teacher": "邱雅芬"
+    },
+    {
+        "id": "308",
+        "grade": 3,
+        "class": 8,
+        "name": "三年八班",
+        "teacher": "林怡汝"
+    },
+    {
+        "id": "309",
+        "grade": 3,
+        "class": 9,
+        "name": "三年九班",
+        "teacher": "戴軒和"
+    },
+    {
+        "id": "401",
+        "grade": 4,
+        "class": 1,
+        "name": "四年一班",
+        "teacher": "王淑璟"
+    },
+    {
+        "id": "402",
+        "grade": 4,
+        "class": 2,
+        "name": "四年二班",
+        "teacher": "林亨瑮"
+    },
+    {
+        "id": "403",
+        "grade": 4,
+        "class": 3,
+        "name": "四年三班",
+        "teacher": "林建興"
+    },
+    {
+        "id": "404",
+        "grade": 4,
+        "class": 4,
+        "name": "四年四班",
+        "teacher": "梁志嘉"
+    },
+    {
+        "id": "405",
+        "grade": 4,
+        "class": 5,
+        "name": "四年五班",
+        "teacher": "羅良芬"
+    },
+    {
+        "id": "406",
+        "grade": 4,
+        "class": 6,
+        "name": "四年六班",
+        "teacher": "游雯芳"
+    },
+    {
+        "id": "407",
+        "grade": 4,
+        "class": 7,
+        "name": "四年七班",
+        "teacher": "陳嘉虹"
+    },
+    {
+        "id": "408",
+        "grade": 4,
+        "class": 8,
+        "name": "四年八班",
+        "teacher": "饒成俊"
+    },
+    {
+        "id": "409",
+        "grade": 4,
+        "class": 9,
+        "name": "四年九班",
+        "teacher": "吳家琦"
+    },
+    {
+        "id": "501",
+        "grade": 5,
+        "class": 1,
+        "name": "五年一班",
+        "teacher": "賴文達"
+    },
+    {
+        "id": "502",
+        "grade": 5,
+        "class": 2,
+        "name": "五年二班",
+        "teacher": "林旭東"
+    },
+    {
+        "id": "503",
+        "grade": 5,
+        "class": 3,
+        "name": "五年三班",
+        "teacher": "羅幸宜"
+    },
+    {
+        "id": "504",
+        "grade": 5,
+        "class": 4,
+        "name": "五年四班",
+        "teacher": "陳玥泠"
+    },
+    {
+        "id": "505",
+        "grade": 5,
+        "class": 5,
+        "name": "五年五班",
+        "teacher": "黃筱媛"
+    },
+    {
+        "id": "506",
+        "grade": 5,
+        "class": 6,
+        "name": "五年六班",
+        "teacher": "唐梧耿"
+    },
+    {
+        "id": "507",
+        "grade": 5,
+        "class": 7,
+        "name": "五年七班",
+        "teacher": "周毓菁"
+    },
+    {
+        "id": "508",
+        "grade": 5,
+        "class": 8,
+        "name": "五年八班",
+        "teacher": "高嘉鈴"
+    },
+    {
+        "id": "509",
+        "grade": 5,
+        "class": 9,
+        "name": "五年九班",
+        "teacher": "林竫庭"
+    },
+    {
+        "id": "510",
+        "grade": 5,
+        "class": 10,
+        "name": "五年十班",
+        "teacher": "張智凱"
+    },
+    {
+        "id": "601",
+        "grade": 6,
+        "class": 1,
+        "name": "六年一班",
+        "teacher": "藍珮瑄"
+    },
+    {
+        "id": "602",
+        "grade": 6,
+        "class": 2,
+        "name": "六年二班",
+        "teacher": "李曜宇"
+    },
+    {
+        "id": "603",
+        "grade": 6,
+        "class": 3,
+        "name": "六年三班",
+        "teacher": "陳忠信"
+    },
+    {
+        "id": "604",
+        "grade": 6,
+        "class": 4,
+        "name": "六年四班",
+        "teacher": "孫瑋俊"
+    },
+    {
+        "id": "605",
+        "grade": 6,
+        "class": 5,
+        "name": "六年五班",
+        "teacher": "蘇畇之"
+    },
+    {
+        "id": "606",
+        "grade": 6,
+        "class": 6,
+        "name": "六年六班",
+        "teacher": "趙淑珍"
+    },
+    {
+        "id": "607",
+        "grade": 6,
+        "class": 7,
+        "name": "六年七班",
+        "teacher": "許竣凱"
+    },
+    {
+        "id": "608",
+        "grade": 6,
+        "class": 8,
+        "name": "六年八班",
+        "teacher": "葉昱緯"
+    },
+    {
+        "id": "609",
+        "grade": 6,
+        "class": 9,
+        "name": "六年九班",
+        "teacher": "林仕豐"
+    }
+]
